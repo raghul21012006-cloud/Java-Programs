@@ -1,0 +1,105 @@
+Problem Statement:
+Develop a Java-based Employee Payroll System using Object-Oriented Programming concepts.
+Create an abstract class Employee to store common employee details such as employee ID, 
+employee name, and basic salary. Implementchild classes Manager and Developer that inherit
+from the Employee class and override the salary calculation method based on different HRA 
+and DA percentages.Use runtime polymorphism to calculate and display the salary details of
+different employee types, demonstrating the concepts of abstraction, inheritance, method
+overriding, and polymorphism in Java.
+
+output
+package Raghul;
+import java.util.*;
+
+abstract class Employeee1
+{
+	 int empId;
+     String empName;
+	 int  basicSalary;
+	 
+	 Employeee1(int empId, String empName,int  basicSalary)
+	 {
+		 this.empId=empId;
+		 this.empName=empName;
+		 this.basicSalary=basicSalary; 
+	 }
+	 abstract void calculateSalaryy();
+	 void display()
+	 {
+		 System.out.println("emoid" +empId);
+		 System.out.println("empName" +empName);
+		 System.out.println("basicSalary" +basicSalary);		 
+	 }
+	   
+}
+ class  Managerrr extends  Employeee1
+{
+	double HRA;
+	double DA;
+	 Managerrr(int empId, String empName,int  basicSalary,double HRA,double DA)
+	{
+		super(empId,empName,basicSalary);
+		this.HRA=HRA;
+		this.DA=DA;
+	}
+	 @Override
+	void  calculateSalaryy()
+	{
+		 double HRA=basicSalary*0.20;
+		 double DA=basicSalary*0.10;
+		 double Netsalery=basicSalary+HRA+DA;
+		      display();
+		 System.out.println("HRA : " + HRA);
+	        System.out.println("DA : " + DA);
+	        System.out.println("Net Salary : " +Netsalery);
+	}
+}
+class Developer extends   Employeee1
+{    
+	        double HRA;
+            double DA;
+	 Developer(int empId, String empName,int  basicSalary,double HRA,double DA)
+	 {
+		 
+		 super(empId,empName,basicSalary);
+		 this.HRA=HRA;
+			this.DA=DA;
+	 }
+	  @Override
+	  void  calculateSalaryy()
+	  {
+		  double HRA=basicSalary*0.15;
+		  double DA=basicSalary*0.08;
+		  double Netsalery=basicSalary+HRA+DA;
+		  
+		  display();
+		  {
+			  System.out.println("HRA : " + HRA);
+		        System.out.println("DA : " + DA);
+		        System.out.println("Net Salary : " +Netsalery);
+		  }
+	  }
+}
+
+public class OPPSPRACTICE {
+	public static void main(String[] args) {
+		 Managerrr m=new  Managerrr(59,"Raghul",100000,10000,50000);		
+		m.calculateSalaryy();
+		Developer d=new Developer(85,"Raghul",100000,10000,50000);
+		d.calculateSalaryy();
+	}
+
+}
+
+emoid59
+empNameRaghul
+basicSalary100000
+HRA : 20000.0
+DA : 10000.0
+Net Salary : 130000.0
+emoid85
+empNameRaghul
+basicSalary100000
+HRA : 15000.0
+DA : 8000.0
+Net Salary : 123000.0
